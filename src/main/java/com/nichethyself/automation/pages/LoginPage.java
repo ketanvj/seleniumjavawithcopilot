@@ -12,26 +12,28 @@ import java.time.Duration;
 // Page Object Model for the local tourism login page
 public class LoginPage extends BasePage<LoginPage> {
     // URL for the local tourism home page
-    private String url = "file:///C:/Users/ketan/OneDrive%20-%20Paratus%20Systems%20Pvt.%20Ltd/aiworkspace/seleniumjavawithcopilot/src/main/resources/tourism/home.html";
+    private String url;
 
-    // Username input field
-    @FindBy(name = "username")
+    // Username input field (live site uses input[type='text'] in the login section)
+    @FindBy(css = "#loginsection input[type='text']")
     private WebElement usernameField;
 
-    // Password input field
-    @FindBy(name = "password")
+    // Password input field (live site uses input[type='password'] in the login section)
+    @FindBy(css = "#loginsection input[type='password']")
     private WebElement passwordField;
 
-    // Login button in the login form
-    @FindBy(css = "form[name='loginform'] button[type='submit']")
+    // Login button in the login form (live site uses button with text 'Submit' in the login section)
+    @FindBy(css = "#loginsection button")
     private WebElement loginButton;
 
     /**
-     * Constructor initializes the page elements.
+     * Constructor initializes the page elements and allows custom URL.
      * @param driver WebDriver instance
+     * @param url URL to load (local or live)
      */
-    public LoginPage(WebDriver driver) {
+    public LoginPage(WebDriver driver, String url) {
         super(driver);
+        this.url = url;
         PageFactory.initElements(driver, this);
     }
 
